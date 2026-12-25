@@ -959,7 +959,7 @@ export function QuickStartPage({ onNavigate }: { onNavigate?: (section: string, 
 
 function App() {
   return (
-    <Window title="My App" isOpen={true}>
+    <Window title="My App">
       <div className="p-4 space-y-4">
         <Input placeholder="Enter your name" />
         <Button variant="primary">

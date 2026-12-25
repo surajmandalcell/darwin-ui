@@ -480,7 +480,7 @@ const someChecked = items.some(Boolean) && !items.every(Boolean);
     importCode: `import { SearchInput } from '@pikoloo/darwin-ui';`,
     usageCode: `<SearchInput
   value={query}
-  onChange={setQuery}
+  onChange={(e) => setQuery(e.target.value)}
   placeholder="Search..."
 />`,
   },
@@ -849,7 +849,7 @@ const handleUpload = async (files: File[]) => {
   },
   'window': {
     importCode: `import { Window } from '@pikoloo/darwin-ui';`,
-    usageCode: `<Window title="My Window" isOpen={true} onClose={handleClose}>
+    usageCode: `<Window title="My Window">
   <div className="p-4">Window content</div>
 </Window>`,
   },
