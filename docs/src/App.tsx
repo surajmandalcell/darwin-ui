@@ -7,10 +7,12 @@ import DocsPage from "./pages/DocsPage";
 import ChangelogPage from "./pages/ChangelogPage";
 import ShowcasePage from "./pages/ShowcasePage";
 import NotFoundPage from "./pages/NotFoundPage";
+import { RouteHead } from "./components/RouteHead";
 
 function App() {
   return (
     <ThemeProvider>
+      <RouteHead />
       <OverlayProvider>
         <AlertProvider>
           <ToastProvider>
