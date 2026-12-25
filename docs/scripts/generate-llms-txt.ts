@@ -56,6 +56,8 @@ export function App() {
 }`,
 )}
 
+Wrap the app in \`OverlayProvider\` to use \`Dialog\`, \`Modal\` or \`Image\`. \`MdEditor\` also needs \`AlertProvider\` inside it.
+
 To copy a component's source into a project instead, use the shadcn CLI with the registry:
 
 ${code('bash', `npx shadcn@latest add ${SITE_URL}/registry/button.json`)}
@@ -72,11 +74,11 @@ document.documentElement.classList.toggle('dark', theme === 'dark');`,
 
 const alertsAndToasts = `## Alerts and toasts
 
-Both need their provider near the root of the app: \`AlertProvider\` for \`useAlert\` and \`ToastProvider\` for \`useToast\`. \`Alert\` renders an inline message and needs no provider.
+\`useAlert\` needs \`AlertProvider\` inside \`OverlayProvider\`, and \`useToast\` needs \`ToastProvider\`. \`Alert\` renders an inline message and needs no provider.
 
 ${code(
   'tsx',
-  `import { Alert, AlertProvider, Button, ToastProvider, useAlert, useToast } from '@pikoloo/darwin-ui';
+  `import { Alert, AlertProvider, Button, OverlayProvider, ToastProvider, useAlert, useToast } from '@pikoloo/darwin-ui';
 
 function Actions() {
   const { showAlert } = useAlert();
@@ -95,11 +97,13 @@ function Actions() {
 
 export function App() {
   return (
-    <AlertProvider>
-      <ToastProvider>
-        <Actions />
-      </ToastProvider>
-    </AlertProvider>
+    <OverlayProvider>
+      <AlertProvider>
+        <ToastProvider>
+          <Actions />
+        </ToastProvider>
+      </AlertProvider>
+    </OverlayProvider>
   );
 }`,
 )}`;

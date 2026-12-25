@@ -149,7 +149,7 @@ import { Plus, Settings, Download } from 'lucide-react';`,
     ],
   },
   'card': {
-    importCode: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@pikoloo/darwin-ui';`,
+    importCode: `import { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@pikoloo/darwin-ui';`,
     usageCode: `<Card>
   <CardHeader>
     <CardTitle>Card Title</CardTitle>
@@ -271,7 +271,7 @@ const someChecked = items.some(Boolean) && !items.every(Boolean);
 />`,
   },
   'dialog': {
-    importCode: `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@pikoloo/darwin-ui';`,
+    importCode: `import { Button, Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@pikoloo/darwin-ui';`,
     usageCode: `<Dialog open={open} onOpenChange={setOpen}>
   <DialogTrigger asChild>
     <Button>Open Dialog</Button>
@@ -311,7 +311,7 @@ const someChecked = items.some(Boolean) && !items.every(Boolean);
     ],
   },
   'dropdown-menu': {
-    importCode: `import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from '@pikoloo/darwin-ui';`,
+    importCode: `import { Button, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from '@pikoloo/darwin-ui';`,
     usageCode: `<DropdownMenu>
   <DropdownMenuTrigger asChild>
     <Button>Open Menu</Button>
@@ -417,7 +417,7 @@ const someChecked = items.some(Boolean) && !items.every(Boolean);
 />`,
   },
   'popover': {
-    importCode: `import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from '@pikoloo/darwin-ui';`,
+    importCode: `import { Button, Popover, PopoverTrigger, PopoverContent, PopoverClose } from '@pikoloo/darwin-ui';`,
     usageCode: `<Popover>
   <PopoverTrigger asChild>
     <Button>Show Info</Button>
@@ -770,7 +770,7 @@ import { Home, Folder, Settings } from 'lucide-react';`,
 <Textarea success placeholder="Success state" />`,
   },
   'tooltip': {
-    importCode: `import { Tooltip, TooltipTrigger, TooltipContent } from '@pikoloo/darwin-ui';`,
+    importCode: `import { Button, Tooltip, TooltipTrigger, TooltipContent } from '@pikoloo/darwin-ui';`,
     usageCode: `<Tooltip>
   <TooltipTrigger>
     <Button>Hover me</Button>

@@ -30,6 +30,8 @@ export function App() {
 }
 ```
 
+Wrap the app in `OverlayProvider` to use `Dialog`, `Modal` or `Image`. `MdEditor` also needs `AlertProvider` inside it.
+
 To copy a component's source into a project instead, use the shadcn CLI with the registry:
 
 ```bash
@@ -294,7 +296,7 @@ Composable React dialog with trigger, header, title, description, body, footer a
 Docs: https://darwin-ui.mandalsuraj.com/docs/components/dialog/
 
 ```tsx
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@pikoloo/darwin-ui';
+import { Button, Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@pikoloo/darwin-ui';
 
 <Dialog open={open} onOpenChange={setOpen}>
   <DialogTrigger asChild>
@@ -334,7 +336,7 @@ React popover that opens on click, renders in a portal, can sit on any side of i
 Docs: https://darwin-ui.mandalsuraj.com/docs/components/popover/
 
 ```tsx
-import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from '@pikoloo/darwin-ui';
+import { Button, Popover, PopoverTrigger, PopoverContent, PopoverClose } from '@pikoloo/darwin-ui';
 
 <Popover>
   <PopoverTrigger asChild>
@@ -354,7 +356,7 @@ React tooltip that opens on hover, with a configurable delay, four sides, three 
 Docs: https://darwin-ui.mandalsuraj.com/docs/components/tooltip/
 
 ```tsx
-import { Tooltip, TooltipTrigger, TooltipContent } from '@pikoloo/darwin-ui';
+import { Button, Tooltip, TooltipTrigger, TooltipContent } from '@pikoloo/darwin-ui';
 
 <Tooltip>
   <TooltipTrigger>
@@ -373,7 +375,7 @@ React dropdown menu with items, checkbox items, labels, separators and keyboard 
 Docs: https://darwin-ui.mandalsuraj.com/docs/components/dropdown-menu/
 
 ```tsx
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from '@pikoloo/darwin-ui';
+import { Button, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from '@pikoloo/darwin-ui';
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
@@ -440,7 +442,7 @@ Composable React card with header, title, description, action, content and foote
 Docs: https://darwin-ui.mandalsuraj.com/docs/components/card/
 
 ```tsx
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@pikoloo/darwin-ui';
+import { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@pikoloo/darwin-ui';
 
 <Card>
   <CardHeader>
@@ -784,10 +786,10 @@ import { CloseButton } from '@pikoloo/darwin-ui';
 
 ## Alerts and toasts
 
-Both need their provider near the root of the app: `AlertProvider` for `useAlert` and `ToastProvider` for `useToast`. `Alert` renders an inline message and needs no provider.
+`useAlert` needs `AlertProvider` inside `OverlayProvider`, and `useToast` needs `ToastProvider`. `Alert` renders an inline message and needs no provider.
 
 ```tsx
-import { Alert, AlertProvider, Button, ToastProvider, useAlert, useToast } from '@pikoloo/darwin-ui';
+import { Alert, AlertProvider, Button, OverlayProvider, ToastProvider, useAlert, useToast } from '@pikoloo/darwin-ui';
 
 function Actions() {
   const { showAlert } = useAlert();
@@ -806,11 +808,13 @@ function Actions() {
 
 export function App() {
   return (
-    <AlertProvider>
-      <ToastProvider>
-        <Actions />
-      </ToastProvider>
-    </AlertProvider>
+    <OverlayProvider>
+      <AlertProvider>
+        <ToastProvider>
+          <Actions />
+        </ToastProvider>
+      </AlertProvider>
+    </OverlayProvider>
   );
 }
 ```

@@ -30,6 +30,8 @@ export function App() {
 }
 ```
 
+Wrap the app in `OverlayProvider` to use `Dialog`, `Modal` or `Image`. `MdEditor` also needs `AlertProvider` inside it.
+
 To copy a component's source into a project instead, use the shadcn CLI with the registry:
 
 ```bash
