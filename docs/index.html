@@ -13,7 +13,10 @@
     <script>document.documentElement.classList.add('app-loading')</script>
     <style>.app-loading #root { display: none }</style>
     <noscript>
-      <style>#root [style*="opacity:0"] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important }</style>
+      <style>
+        #root [style*="opacity:0"] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important }
+        #root [style*="height:0"] { height: auto !important }
+      </style>
     </noscript>
     <!-- GitHub Pages SPA redirect handler -->
     <script>
