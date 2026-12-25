@@ -1,143 +1,145 @@
 # Darwin UI
 
-> Darwin UI is a macOS-inspired React component library featuring glass-morphism aesthetics, dark theme (with light mode support), and Tailwind CSS integration. It provides 36+ production-ready components with Framer Motion animations and full accessibility support.
+> Darwin UI is a free, open source (MIT) React component library inspired by macOS. It provides TypeScript components with glass-morphism styling, Framer Motion animations and dark (default) and light themes, published on npm as `@pikoloo/darwin-ui`.
 
-## Overview
+## Install and use
 
-Darwin UI brings the refined aesthetics of macOS to React applications. Key features include:
-
-- **macOS-inspired design**: Glass-morphism effects, traffic light buttons, window chrome
-- **Dark & Light themes**: Optimized for dark mode by default with full light mode support
-- **Framer Motion animations**: Smooth spring physics and micro-interactions with prefers-reduced-motion support
-- **Tailwind CSS**: Full integration with Tailwind for easy customization
-- **Accessible**: WAI-ARIA compliant with keyboard navigation support
-- **TypeScript**: Full type definitions included
-- **Animation Configuration**: Global animation settings via configureAnimations()
-
-### Installation
+Requires React 19 (`react` and `react-dom` are peer dependencies).
 
 ```bash
 npm install @pikoloo/darwin-ui
 ```
 
-Import the styles in your app entry point:
+Import the stylesheet once in the app entry point, then import components. The stylesheet is precompiled since v2.1, so no Tailwind `@source` directive is needed.
 
-```javascript
+```tsx
 import '@pikoloo/darwin-ui/styles.css';
+import { Button, Card, CardContent, CardHeader, CardTitle } from '@pikoloo/darwin-ui';
+
+export function App() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Welcome to Darwin UI</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Button variant="primary">Get Started</Button>
+      </CardContent>
+    </Card>
+  );
+}
 ```
 
-The stylesheet is precompiled in v2.1 and later; no Tailwind `@source` directive is required.
+Wrap the app in `OverlayProvider` to use `Dialog`, `Modal` or `Image`. `MdEditor` also needs `AlertProvider` inside it.
 
-## Agentic Coding
+To copy a component's source into a project instead, use the shadcn CLI with the registry:
 
-Darwin UI is indexed on Context7 for AI assistant integration. AI agents can fetch up-to-date documentation:
+```bash
+npx shadcn@latest add https://darwin-ui.mandalsuraj.com/registry/button.json
+```
 
-- **Context7**: https://context7.com/surajmandalcell/darwin-ui
-- **Documentation**: https://darwin-ui.mandalsuraj.com
+The registry index is https://darwin-ui.mandalsuraj.com/registry/index.json.
 
-When working with Darwin UI in AI assistants (Claude, Cursor, etc.), reference Context7 for the latest API documentation.
+## Getting started
 
-## Getting Started
-
-- [Introduction](https://darwin-ui.mandalsuraj.com/docs/getting-started/introduction): Overview of Darwin UI and its macOS-inspired design philosophy
-- [Agentic Coding](https://darwin-ui.mandalsuraj.com/docs/getting-started/agentic-coding): How to use Darwin UI with AI coding assistants
-- [Installation](https://darwin-ui.mandalsuraj.com/docs/getting-started/installation): How to install and set up Darwin UI in your project
-- [Quick Start](https://darwin-ui.mandalsuraj.com/docs/getting-started/quick-start): Get up and running with your first Darwin UI components
+- [Agentic Coding](https://darwin-ui.mandalsuraj.com/docs/getting-started/agentic-coding/): Use Darwin UI with AI coding assistants such as Claude, Cursor and GitHub Copilot: fetch current component docs through Context7 or link them in your prompt.
+- [Introduction](https://darwin-ui.mandalsuraj.com/docs/getting-started/introduction/): Darwin UI is a macOS-inspired React component library with glass-morphism styling, Framer Motion animations, Tailwind CSS and TypeScript types.
+- [Installation](https://darwin-ui.mandalsuraj.com/docs/getting-started/installation/): Install @pikoloo/darwin-ui with npm, yarn, pnpm or bun, import the precompiled stylesheet, add the overlay, alert and toast providers, and render a first component.
+- [CSS Setup](https://darwin-ui.mandalsuraj.com/docs/getting-started/css-setup/): Import the precompiled Darwin UI stylesheet, switch themes with the data-theme attribute and the dark class, and copy a complete ThemeProvider example.
+- [ShadCN CLI](https://darwin-ui.mandalsuraj.com/docs/getting-started/shadcn-cli/): Copy Darwin UI component source into your project with the shadcn CLI and the Darwin UI registry, and see when to use the npm package instead.
+- [Quick Start](https://darwin-ui.mandalsuraj.com/docs/getting-started/quick-start/): Build a first Darwin UI screen in React with the Window, Input and Button components, then continue to the component and theming guides.
+- [CSS Isolation](https://darwin-ui.mandalsuraj.com/docs/getting-started/css-isolation/): Use Darwin UI next to Tailwind CSS, Bootstrap or other CSS frameworks: cascade layers, import order, Tailwind prefixes and CSS variable overrides.
 
 ## Components
 
-### Layout & Navigation
-- [Accordion](https://darwin-ui.mandalsuraj.com/docs/components/accordion): Collapsible content sections with smooth Framer Motion animations
-- [Card](https://darwin-ui.mandalsuraj.com/docs/components/card): Glass-morphism container with header, content, and footer sections
-- [Sidebar](https://darwin-ui.mandalsuraj.com/docs/components/sidebar): Navigation sidebar with collapsible mode, tooltips, and active state indicators
-- [Tabs](https://darwin-ui.mandalsuraj.com/docs/components/tabs): Tabbed navigation with animated indicator and keyboard support
-- [Window](https://darwin-ui.mandalsuraj.com/docs/components/window): macOS-style window chrome with traffic light buttons (close, minimize, maximize)
+### Form Controls
 
-### Forms & Inputs
-- [Button](https://darwin-ui.mandalsuraj.com/docs/components/button): Versatile button with 10 variants (primary, secondary, ghost, etc.) and 3 sizes
-- [Checkbox](https://darwin-ui.mandalsuraj.com/docs/components/checkbox): Checkbox with indeterminate state support and spring animations
-- [Input](https://darwin-ui.mandalsuraj.com/docs/components/input): Text input with validation states (error, success), icons, and clear button
-- [SearchInput](https://darwin-ui.mandalsuraj.com/docs/components/search-input): Search input with magnifying glass icon and clear functionality
-- [Select](https://darwin-ui.mandalsuraj.com/docs/components/select): Dropdown select with custom styling and keyboard navigation
-- [MultiSelect](https://darwin-ui.mandalsuraj.com/docs/components/multi-select): Multi-selection dropdown with tag display and search filtering
-- [Slider](https://darwin-ui.mandalsuraj.com/docs/components/slider): Range slider with customizable track, thumb, and step values
-- [Switch](https://darwin-ui.mandalsuraj.com/docs/components/switch): Toggle switch with spring physics animation
-- [Textarea](https://darwin-ui.mandalsuraj.com/docs/components/textarea): Multi-line text input with auto-resize and character count
-- [DateSelect](https://darwin-ui.mandalsuraj.com/docs/components/date-select): Date picker with calendar interface and range selection support
-- [Upload](https://darwin-ui.mandalsuraj.com/docs/components/upload): File upload with drag-and-drop support and file type validation
-- [ContactForm](https://darwin-ui.mandalsuraj.com/docs/components/contact-form): Pre-built contact form with name, email, message fields and validation
+- [Button](https://darwin-ui.mandalsuraj.com/docs/components/button/): React button with 11 variants, four sizes including icon-only, left and right icons, a loading state and an optional frosted glass hover effect.
+- [Input](https://darwin-ui.mandalsuraj.com/docs/components/input/): React text input with three sizes, error and success states, left and right icons, plus built-in search and password versions.
+- [Textarea](https://darwin-ui.mandalsuraj.com/docs/components/textarea/): React multi-line text input with error and success states, configurable resize behavior and optional auto-resize to fit its content.
+- [Checkbox](https://darwin-ui.mandalsuraj.com/docs/components/checkbox/): React checkbox with a built-in label, an indeterminate state, a boolean onChange callback and an optional frosted glass style.
+- [Switch](https://darwin-ui.mandalsuraj.com/docs/components/switch/): React toggle switch with a built-in label, a boolean onChange callback and an optional frosted glass style.
+- [Select](https://darwin-ui.mandalsuraj.com/docs/components/select/): React single-select dropdown that takes an options array or option children, with optional search, placeholder text and keyboard filtering.
+- [MultiSelect](https://darwin-ui.mandalsuraj.com/docs/components/multi-select/): React dropdown for choosing several options at once, with a string array value, optional tags below the field and a selected-count display.
+- [SearchInput](https://darwin-ui.mandalsuraj.com/docs/components/search-input/): React search field with a leading search icon. It accepts the same sizes, states and native input props as the Darwin UI Input.
+- [Slider](https://darwin-ui.mandalsuraj.com/docs/components/slider/): React range slider with min, max and step values, arrow key support, three sizes, a value label and a callback for the end of a change.
+- [DateSelect](https://darwin-ui.mandalsuraj.com/docs/components/date-select/): React date picker for single and recurring events, with date and time, date only, month only and year only modes.
+- [Upload](https://darwin-ui.mandalsuraj.com/docs/components/upload/): React image upload field with previews, per-file progress, a maximum file count and default, compact and inline layouts.
 
-### Feedback & Overlays
-- [Alert](https://darwin-ui.mandalsuraj.com/docs#alert): Inline alerts and modal-style alert dialogs with semantic variants
-- [Badge](https://darwin-ui.mandalsuraj.com/docs/components/badge): Status badges with semantic colors and optional dot indicator
-- [Dialog](https://darwin-ui.mandalsuraj.com/docs/components/dialog): Modal dialog with focus trap, portal rendering, and backdrop click dismiss
-- [DropdownMenu](https://darwin-ui.mandalsuraj.com/docs/components/dropdown-menu): Full-featured dropdown menu with keyboard navigation, submenus, and separators
-- [Modal](https://darwin-ui.mandalsuraj.com/docs/components/modal): Modal dialog with glass-morphism backdrop and smooth animations
-- [Popover](https://darwin-ui.mandalsuraj.com/docs/components/popover): Flexible popover with portal support and multiple placement options
-- [Toast](https://darwin-ui.mandalsuraj.com/docs#toast): Toast notification system with auto-dismiss and action buttons
-- [Tooltip](https://darwin-ui.mandalsuraj.com/docs/components/tooltip): Accessible tooltip with multiple positions and delay options
-- [ContextMenu](https://darwin-ui.mandalsuraj.com/docs/components/context-menu): Right-click context menu with keyboard support
+### Feedback
+
+- [Badge](https://darwin-ui.mandalsuraj.com/docs/components/badge/): React status badge with 14 variants, including success, warning, info, destructive, outline, draft, published and frosted glass.
+- [Progress](https://darwin-ui.mandalsuraj.com/docs/components/progress/): React linear and circular progress indicators with determinate and indeterminate modes, color variants and an optional value label.
+- [Skeleton](https://darwin-ui.mandalsuraj.com/docs/components/skeleton/): React loading placeholder with a pulse animation. Set its size and shape with class names and switch on frosted glass if needed.
+
+### Overlays
+
+- [Dialog](https://darwin-ui.mandalsuraj.com/docs/components/dialog/): Composable React dialog with trigger, header, title, description, body, footer and close parts, five sizes and focus locked inside while open.
+- [Modal](https://darwin-ui.mandalsuraj.com/docs/components/modal/): React modal with a title, controlled open state, four sizes, focus locked inside while open and an optional frosted glass style.
+- [Popover](https://darwin-ui.mandalsuraj.com/docs/components/popover/): React popover that opens on click, renders in a portal, can sit on any side of its trigger and shifts to stay inside the viewport.
+- [Tooltip](https://darwin-ui.mandalsuraj.com/docs/components/tooltip/): React tooltip that opens on hover, with a configurable delay, four sides, three alignments and an optional frosted glass style.
+- [DropdownMenu](https://darwin-ui.mandalsuraj.com/docs/components/dropdown-menu/): React dropdown menu with items, checkbox items, labels, separators and keyboard shortcut hints, plus side and alignment options.
+- [ContextMenu](https://darwin-ui.mandalsuraj.com/docs/components/context-menu/): React right-click menu with destructive and disabled items, checkbox items, separators and shortcut hints, built from parts or an items array.
 
 ### Data Display
-- [Avatar](https://darwin-ui.mandalsuraj.com/docs/components/avatar): User avatar with image fallback to initials and group stacking
-- [Charts](https://darwin-ui.mandalsuraj.com/docs/components/charts): SVG-based charts: Line, Bar, Area, Pie, Donut, and Stacked Bar with animations
-- [Image](https://darwin-ui.mandalsuraj.com/docs/components/image): Image component with lazy loading and click-to-enlarge lightbox
-- [Progress](https://darwin-ui.mandalsuraj.com/docs/components/progress): Linear and circular progress indicators with animated fill
-- [Skeleton](https://darwin-ui.mandalsuraj.com/docs/components/skeleton): Loading placeholder with shimmer animation effect
-- [Table](https://darwin-ui.mandalsuraj.com/docs/components/table): Data table with sorting, selection, and loading states
 
-### Utilities
-- [CloseButton](https://darwin-ui.mandalsuraj.com/docs/components/close-button): Red close button matching macOS traffic light style
-- [MdEditor](https://darwin-ui.mandalsuraj.com/docs/components/md-editor): Markdown editor with live preview and toolbar
-- [Reveal](https://darwin-ui.mandalsuraj.com/docs/components/reveal): Scroll-triggered reveal animations with multiple effects
+- [Table](https://darwin-ui.mandalsuraj.com/docs/components/table/): React table parts for headers, rows and cells, with helpers for empty and loading rows and an optional frosted glass header.
+- [Card](https://darwin-ui.mandalsuraj.com/docs/components/card/): Composable React card with header, title, description, action, content and footer parts and an optional frosted glass style.
+- [Avatar](https://darwin-ui.mandalsuraj.com/docs/components/avatar/): React avatar with five sizes, a text fallback when there is no image, and a group that stacks avatars up to a set maximum.
+- [Image](https://darwin-ui.mandalsuraj.com/docs/components/image/): React image component with six corner radius options and an optional click-to-enlarge lightbox.
+- [Charts](https://darwin-ui.mandalsuraj.com/docs/components/charts/): React area, bar, line, pie, donut and stacked bar charts built on Recharts, with optional grid and legend.
 
-## Animation Configuration
+### Navigation
 
-Darwin UI provides a global animation configuration system:
+- [Tabs](https://darwin-ui.mandalsuraj.com/docs/components/tabs/): Controlled React tabs with list, trigger and content parts, optional icons, disabled tabs and a frosted glass tab list.
+- [Accordion](https://darwin-ui.mandalsuraj.com/docs/components/accordion/): React accordion for collapsible sections, with single or multiple open items, default open items and an optional frosted glass style.
+- [Sidebar](https://darwin-ui.mandalsuraj.com/docs/components/sidebar/): React navigation sidebar with icons, an active item, a logout action and a collapsible mode that can be controlled or uncontrolled.
 
-```typescript
-import { configureAnimations, ANIMATION_CONFIG } from '@pikoloo/darwin-ui';
+### Layout
 
-// Disable all animations
-configureAnimations({ enabled: false });
+- [Window](https://darwin-ui.mandalsuraj.com/docs/components/window/): macOS-style React window frame with a title bar, a red close control, an entrance animation and an optional frosted glass style.
 
-// Customize durations
-configureAnimations({
-  durations: { fast: 0.05, normal: 0.1, slow: 0.15 }
-});
+### Effects
 
-// Disable specific animation types
-configureAnimations({
-  disable: { hover: true, scale: true }
-});
-```
+- [Reveal](https://darwin-ui.mandalsuraj.com/docs/components/reveal/): React wrapper that animates content as it scrolls into view with clip, fade, slide, scale or blur effects, a direction and a delay.
+- [Backgrounds](https://darwin-ui.mandalsuraj.com/docs/components/backgrounds/): Animated background recipes for React built with Framer Motion and Tailwind CSS, including the gradient orbs used on the Darwin UI home page.
+- [Hover Effects](https://darwin-ui.mandalsuraj.com/docs/components/hover-effects/): Copyable card hover effects for React with Framer Motion and Tailwind CSS: gradient reveal, lift, scale and glow.
 
-The library automatically respects `prefers-reduced-motion` system preference.
+### Specialized
+
+- [ContactForm](https://darwin-ui.mandalsuraj.com/docs/components/contact-form/): Compact React contact form with name and email fields and submitting, success and error states. Its submit handler is a stub that sends nothing.
+- [MdEditor](https://darwin-ui.mandalsuraj.com/docs/components/md-editor/): React Markdown editor built on @uiw/react-md-editor, with GitHub Flavored Markdown preview and an image insert command.
+- [CloseButton](https://darwin-ui.mandalsuraj.com/docs/components/close-button/): Round red close control in the style of the macOS window button. It renders as a button or, when given an href, as a link.
 
 ## Theming
 
-- [Colors](https://darwin-ui.mandalsuraj.com/docs/theming/colors): HSL-based color system with CSS custom properties for easy theming
-- [Dark Mode](https://darwin-ui.mandalsuraj.com/docs/theming/dark-mode): Dark theme optimized by default with light mode support via class toggle
-- [Customization](https://darwin-ui.mandalsuraj.com/docs/theming/customization): Customize via CSS variables or Tailwind config extension
+Dark is the default theme. To switch, set both the attribute and the class on the root element:
 
-## Hooks
+```js
+document.documentElement.setAttribute('data-theme', theme); // 'light' or 'dark'
+document.documentElement.classList.toggle('dark', theme === 'dark');
+```
 
-- **useMediaQuery**: Responsive design hook that returns true when media query matches
-- **useIsMobile**: Returns true when viewport is below 768px (mobile breakpoint)
-- **useEscapeKey**: Calls callback when Escape key is pressed, useful for modal dismissal
-- **useContactForm**: Form handling hook with built-in validation for contact forms
+- [Colors](https://darwin-ui.mandalsuraj.com/docs/theming/colors/): The Darwin UI color palette and how accent, semantic and surface colors are applied through CSS variables and component variants.
+- [Dark Mode](https://darwin-ui.mandalsuraj.com/docs/theming/dark-mode/): How dark, light and system themes work in Darwin UI, with theme toggle examples and saving the chosen theme in localStorage.
+- [Customization](https://darwin-ui.mandalsuraj.com/docs/theming/customization/): Match Darwin UI to your brand with CSS variable overrides, the className prop and Tailwind CSS configuration.
 
-## Utilities
+## Hooks and utilities
 
-- **cn**: Tailwind class merging utility using clsx and tailwind-merge
-- **prefersReducedMotion**: Check if user prefers reduced motion
-- **getDuration**: Get animation duration respecting reduced motion preference
-- **getSpring**: Get spring animation config (snappy, smooth, gentle)
-- **configureAnimations**: Configure global animation settings (disable, customize durations)
+- `useMediaQuery(query)`: returns true while the media query matches
+- `useIsMobile()`: returns true at viewport widths up to 768px
+- `useEscapeKey(callback, enabled?)`: calls the callback when Escape is pressed
+- `useContactForm({ initialValues })`: form state for the contact form; its submit handler is a stub that sends nothing
+- `cn(...classes)`: merges class names with clsx and tailwind-merge
+- `configureAnimations(config)`: turns animations off or changes durations, springs and disabled types for the whole app
 
-## Resources
+## Links
 
-- [GitHub Repository](https://github.com/surajmandalcell/darwin-ui): Source code and issue tracking
-- [NPM Package](https://www.npmjs.com/package/@pikoloo/darwin-ui): Package details and version history
-- [Changelog](https://darwin-ui.mandalsuraj.com/changelog): Release notes and version history
-- [Context7 Docs](https://context7.com/surajmandalcell/darwin-ui): AI-optimized documentation
+- [GitHub](https://github.com/surajmandalcell/darwin-ui): source code and issues
+- [npm](https://www.npmjs.com/package/@pikoloo/darwin-ui): published package
+- [Changelog](https://darwin-ui.mandalsuraj.com/changelog/): release notes
+- [Desktop demo](https://darwin-ui.mandalsuraj.com/desktop/): the components in a macOS-style desktop
+
+## Optional
+
+- [llms-full.txt](https://darwin-ui.mandalsuraj.com/llms-full.txt): this summary plus import and usage code for every documented component

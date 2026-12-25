@@ -1,964 +1,850 @@
-# Darwin UI - Complete Documentation
+# Darwin UI: full reference
 
-> Darwin UI is a macOS-inspired React component library featuring glass-morphism aesthetics, dark theme (with light mode support), and Tailwind CSS integration. It provides 36+ production-ready components with Framer Motion animations and full accessibility support.
+> Darwin UI is a free, open source (MIT) React component library inspired by macOS. It provides TypeScript components with glass-morphism styling, Framer Motion animations and dark (default) and light themes, published on npm as `@pikoloo/darwin-ui`.
 
-## Quick Reference
+## Install and use
 
-| Resource | URL |
-|----------|-----|
-| Documentation | https://darwin-ui.mandalsuraj.com |
-| GitHub | https://github.com/surajmandalcell/darwin-ui |
-| NPM | https://www.npmjs.com/package/@pikoloo/darwin-ui |
-| Context7 (AI) | https://context7.com/surajmandalcell/darwin-ui |
-
-## Installation
+Requires React 19 (`react` and `react-dom` are peer dependencies).
 
 ```bash
 npm install @pikoloo/darwin-ui
-# or
-pnpm add @pikoloo/darwin-ui
-# or
-yarn add @pikoloo/darwin-ui
 ```
 
-### Setup
-
-Import the CSS in your app entry point:
+Import the stylesheet once in the app entry point, then import components. The stylesheet is precompiled since v2.1, so no Tailwind `@source` directive is needed.
 
 ```tsx
-// app.tsx or main.tsx
 import '@pikoloo/darwin-ui/styles.css';
-import { Button, Card, Window } from '@pikoloo/darwin-ui';
+import { Button, Card, CardContent, CardHeader, CardTitle } from '@pikoloo/darwin-ui';
+
+export function App() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Welcome to Darwin UI</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Button variant="primary">Get Started</Button>
+      </CardContent>
+    </Card>
+  );
+}
 ```
 
-The stylesheet is precompiled in v2.1 and later; no Tailwind `@source` directive is required.
+Wrap the app in `OverlayProvider` to use `Dialog`, `Modal` or `Image`. `MdEditor` also needs `AlertProvider` inside it.
 
----
+To copy a component's source into a project instead, use the shadcn CLI with the registry:
 
-## Layout & Navigation Components
-
-### Accordion
-
-Collapsible content sections with smooth Framer Motion animations
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/accordion](https://darwin-ui.mandalsuraj.com/docs/components/accordion)
-
-**Props**:
-- `items: { title, content }[]`
-- `defaultOpen?: number`
-- `allowMultiple?: boolean`
-
-**Example**:
-```tsx
-<Accordion items={[
-  { title: 'Section 1', content: 'Content here' },
-  { title: 'Section 2', content: 'More content' }
-]} />
+```bash
+npx shadcn@latest add https://darwin-ui.mandalsuraj.com/registry/button.json
 ```
 
-### Card
+The registry index is https://darwin-ui.mandalsuraj.com/registry/index.json.
 
-Glass-morphism container with header, content, and footer sections
+## Themes
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/card](https://darwin-ui.mandalsuraj.com/docs/components/card)
+Dark is the default theme. To switch, set both the attribute and the class on the root element:
 
-**Props**:
-- `children`
-- `className?: string`
-- `variant?: "default" | "glass"`
-
-**Example**:
-```tsx
-<Card>
-  <Card.Header>Title</Card.Header>
-  <Card.Content>Body content</Card.Content>
-  <Card.Footer>Footer actions</Card.Footer>
-</Card>
+```js
+document.documentElement.setAttribute('data-theme', theme); // 'light' or 'dark'
+document.documentElement.classList.toggle('dark', theme === 'dark');
 ```
 
-### Sidebar
+## Components
 
-Navigation sidebar with collapsible mode, tooltips, and active state indicators
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/sidebar](https://darwin-ui.mandalsuraj.com/docs/components/sidebar)
-
-**Props**:
-- `items: SidebarItem[]`
-- `collapsed?: boolean`
-- `onCollapse?: () => void`
-
-**Example**:
-```tsx
-<Sidebar
-  items={[
-    { icon: HomeIcon, label: 'Home', href: '/' },
-    { icon: SettingsIcon, label: 'Settings', href: '/settings' }
-  ]}
-/>
-```
-
-### Tabs
-
-Tabbed navigation with animated indicator and keyboard support
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/tabs](https://darwin-ui.mandalsuraj.com/docs/components/tabs)
-
-**Props**:
-- `tabs: { label, content }[]`
-- `defaultIndex?: number`
-- `onChange?: (index) => void`
-
-**Example**:
-```tsx
-<Tabs tabs={[
-  { label: 'Tab 1', content: <div>Content 1</div> },
-  { label: 'Tab 2', content: <div>Content 2</div> }
-]} />
-```
-
-### Window
-
-macOS-style window chrome with traffic light buttons (close, minimize, maximize)
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/window](https://darwin-ui.mandalsuraj.com/docs/components/window)
-
-**Props**:
-- `title?: string`
-- `children`
-- `onClose?: () => void`
-- `onMinimize?: () => void`
-
-**Example**:
-```tsx
-<Window title="My Application">
-  <p>Window content goes here</p>
-</Window>
-```
-
----
-
-## Form & Input Components
+Many components also accept a boolean `glass` prop for a frosted glass style.
 
 ### Button
 
-Versatile button with 10 variants (primary, secondary, ghost, etc.) and 3 sizes
+React button with 11 variants, four sizes including icon-only, left and right icons, a loading state and an optional frosted glass hover effect.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/button](https://darwin-ui.mandalsuraj.com/docs/components/button)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/button/
 
-**Props**:
-- `variant?: ButtonVariant`
-- `size?: "sm" | "md" | "lg"`
-- `disabled?: boolean`
-- `loading?: boolean`
-
-**Example**:
 ```tsx
-<Button variant="primary" size="md" onClick={handleClick}>
-  Click Me
-</Button>
-```
+import { Button } from '@pikoloo/darwin-ui';
+import { Plus, Settings, Download } from 'lucide-react';
 
-### Checkbox
-
-Checkbox with indeterminate state support and spring animations
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/checkbox](https://darwin-ui.mandalsuraj.com/docs/components/checkbox)
-
-**Props**:
-- `checked?: boolean`
-- `indeterminate?: boolean`
-- `onChange?: (checked) => void`
-- `label?: string`
-
-**Example**:
-```tsx
-<Checkbox
-  checked={isChecked}
-  onChange={setIsChecked}
-  label="Accept terms"
-/>
+<Button variant="primary">Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="destructive">Delete</Button>
 ```
 
 ### Input
 
-Text input with validation states (error, success), icons, and clear button
+React text input with three sizes, error and success states, left and right icons, plus built-in search and password versions.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/input](https://darwin-ui.mandalsuraj.com/docs/components/input)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/input/
 
-**Props**:
-- `value?: string`
-- `onChange?: (e) => void`
-- `error?: string`
-- `success?: boolean`
-- `icon?: ReactNode`
-
-**Example**:
 ```tsx
-<Input
-  placeholder="Enter email"
-  value={email}
-  onChange={(e) => setEmail(e.target.value)}
-  error={errors.email}
-/>
+import { Input } from '@pikoloo/darwin-ui';
+
+<Input placeholder="Enter text..." />
+<Input error placeholder="Error state" />
+<Input success placeholder="Success state" />
 ```
 
-### SearchInput
+### Textarea
 
-Search input with magnifying glass icon and clear functionality
+React multi-line text input with error and success states, configurable resize behavior and optional auto-resize to fit its content.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/search-input](https://darwin-ui.mandalsuraj.com/docs/components/search-input)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/textarea/
 
-**Props**:
-- `value?: string`
-- `onChange?: (value) => void`
-- `onSearch?: (value) => void`
-- `placeholder?: string`
-
-**Example**:
 ```tsx
-<SearchInput
-  placeholder="Search..."
-  onSearch={(query) => console.log(query)}
+import { Textarea } from '@pikoloo/darwin-ui';
+
+<Textarea
+  placeholder="Write your message..."
+  value={text}
+  onChange={(e) => setText(e.target.value)}
+  rows={4}
 />
+<Textarea error placeholder="Error state" />
+<Textarea success placeholder="Success state" />
 ```
 
-### Select
+### Checkbox
 
-Dropdown select with custom styling and keyboard navigation
+React checkbox with a built-in label, an indeterminate state, a boolean onChange callback and an optional frosted glass style.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/select](https://darwin-ui.mandalsuraj.com/docs/components/select)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/checkbox/
 
-**Props**:
-- `options: { value, label }[]`
-- `value?: string`
-- `onChange?: (value) => void`
-- `placeholder?: string`
-
-**Example**:
 ```tsx
-<Select
-  options={[
-    { value: 'opt1', label: 'Option 1' },
-    { value: 'opt2', label: 'Option 2' }
-  ]}
-  value={selected}
-  onChange={setSelected}
-/>
-```
+import { Checkbox } from '@pikoloo/darwin-ui';
 
-### MultiSelect
-
-Multi-selection dropdown with tag display and search filtering
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/multi-select](https://darwin-ui.mandalsuraj.com/docs/components/multi-select)
-
-**Props**:
-- `options: Option[]`
-- `value?: string[]`
-- `onChange?: (values) => void`
-- `searchable?: boolean`
-
-**Example**:
-```tsx
-<MultiSelect
-  options={options}
-  value={selectedItems}
-  onChange={setSelectedItems}
-  placeholder="Select items..."
-/>
-```
-
-### Slider
-
-Range slider with customizable track, thumb, and step values
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/slider](https://darwin-ui.mandalsuraj.com/docs/components/slider)
-
-**Props**:
-- `value?: number`
-- `onChange?: (value) => void`
-- `min?: number`
-- `max?: number`
-- `step?: number`
-
-**Example**:
-```tsx
-<Slider
-  value={volume}
-  onChange={setVolume}
-  min={0}
-  max={100}
+<Checkbox
+  label="Accept terms"
+  checked={checked}
+  onChange={setChecked}
 />
 ```
 
 ### Switch
 
-Toggle switch with spring physics animation
+React toggle switch with a built-in label, a boolean onChange callback and an optional frosted glass style.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/switch](https://darwin-ui.mandalsuraj.com/docs/components/switch)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/switch/
 
-**Props**:
-- `checked?: boolean`
-- `onChange?: (checked) => void`
-- `disabled?: boolean`
-- `label?: string`
-
-**Example**:
 ```tsx
+import { Switch } from '@pikoloo/darwin-ui';
+
 <Switch
-  checked={isDarkMode}
-  onChange={setIsDarkMode}
-  label="Dark Mode"
+  label="Enable feature"
+  checked={enabled}
+  onChange={setEnabled}
 />
 ```
 
-### Textarea
+### Select
 
-Multi-line text input with auto-resize and character count
+React single-select dropdown that takes an options array or option children, with optional search, placeholder text and keyboard filtering.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/textarea](https://darwin-ui.mandalsuraj.com/docs/components/textarea)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/select/
 
-**Props**:
-- `value?: string`
-- `onChange?: (e) => void`
-- `autoResize?: boolean`
-- `maxLength?: number`
-
-**Example**:
 ```tsx
-<Textarea
-  value={description}
-  onChange={(e) => setDescription(e.target.value)}
-  autoResize
-  placeholder="Enter description..."
+import { Select } from '@pikoloo/darwin-ui';
+
+<Select value={value} onChange={(e) => setValue(e.target.value)}>
+  <option value="option1">Option 1</option>
+  <option value="option2">Option 2</option>
+</Select>
+```
+
+### MultiSelect
+
+React dropdown for choosing several options at once, with a string array value, optional tags below the field and a selected-count display.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/multi-select/
+
+```tsx
+import { MultiSelect } from '@pikoloo/darwin-ui';
+
+<MultiSelect
+  value={selected}
+  onChange={setSelected}
+  options={[
+    { label: 'React', value: 'react' },
+    { label: 'Vue', value: 'vue' },
+  ]}
+  placeholder="Select..."
+/>
+```
+
+### SearchInput
+
+React search field with a leading search icon. It accepts the same sizes, states and native input props as the Darwin UI Input.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/search-input/
+
+```tsx
+import { SearchInput } from '@pikoloo/darwin-ui';
+
+<SearchInput
+  value={query}
+  onChange={(e) => setQuery(e.target.value)}
+  placeholder="Search..."
+/>
+```
+
+### Slider
+
+React range slider with min, max and step values, arrow key support, three sizes, a value label and a callback for the end of a change.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/slider/
+
+```tsx
+import { Slider } from '@pikoloo/darwin-ui';
+
+const [value, setValue] = useState(50);
+
+<Slider
+  value={value}
+  onChange={setValue}
+  min={0}
+  max={100}
+  step={1}
+  showValue
 />
 ```
 
 ### DateSelect
 
-Date picker with calendar interface and range selection support
+React date picker for single and recurring events, with date and time, date only, month only and year only modes.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/date-select](https://darwin-ui.mandalsuraj.com/docs/components/date-select)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/date-select/
 
-**Props**:
-- `value?: Date`
-- `onChange?: (date) => void`
-- `minDate?: Date`
-- `maxDate?: Date`
-
-**Example**:
 ```tsx
+import { DateSelect } from '@pikoloo/darwin-ui';
+
 <DateSelect
-  value={selectedDate}
-  onChange={setSelectedDate}
+  label="Event Date"
+  onChange={(config) => console.log(config)}
 />
 ```
 
 ### Upload
 
-File upload with drag-and-drop support and file type validation
+React image upload field with previews, per-file progress, a maximum file count and default, compact and inline layouts.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/upload](https://darwin-ui.mandalsuraj.com/docs/components/upload)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/upload/
 
-**Props**:
-- `accept?: string`
-- `multiple?: boolean`
-- `onUpload?: (files) => void`
-- `maxSize?: number`
-
-**Example**:
 ```tsx
+import { Upload } from '@pikoloo/darwin-ui';
+
+const [files, setFiles] = useState<string[]>([]);
+
+const handleUpload = async (files: File[]) => {
+  const urls = await uploadToServer(files);
+  return urls;
+};
+
 <Upload
-  accept="image/*"
-  onUpload={(files) => handleUpload(files)}
-  multiple
+  value={files}
+  onChange={setFiles}
+  onUpload={handleUpload}
+  maxFiles={4}
+  label="Drop your images here"
 />
-```
-
-### ContactForm
-
-Pre-built contact form with name, email, message fields and validation
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/contact-form](https://darwin-ui.mandalsuraj.com/docs/components/contact-form)
-
-**Props**:
-- `onSubmit?: (data) => void`
-- `loading?: boolean`
-
-**Example**:
-```tsx
-<ContactForm onSubmit={async (data) => {
-  await sendMessage(data);
-}} />
-```
-
----
-
-## Feedback & Overlay Components
-
-### Alert
-
-Inline alerts and modal-style alert dialogs with semantic variants
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs#alert](https://darwin-ui.mandalsuraj.com/docs#alert)
-
-**Props**:
-- `variant?: "info" | "success" | "warning" | "error"`
-- `title?: string`
-- `children`
-
-**Example**:
-```tsx
-<Alert variant="success" title="Success!">
-  Your changes have been saved.
-</Alert>
 ```
 
 ### Badge
 
-Status badges with semantic colors and optional dot indicator
+React status badge with 14 variants, including success, warning, info, destructive, outline, draft, published and frosted glass.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/badge](https://darwin-ui.mandalsuraj.com/docs/components/badge)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/badge/
 
-**Props**:
-- `variant?: BadgeVariant`
-- `size?: "sm" | "md"`
-- `dot?: boolean`
-
-**Example**:
 ```tsx
+import { Badge } from '@pikoloo/darwin-ui';
+
 <Badge variant="success">Active</Badge>
-<Badge variant="warning" dot>Pending</Badge>
+<Badge variant="warning">Pending</Badge>
+<Badge variant="destructive">Error</Badge>
+```
+
+### Progress
+
+React linear and circular progress indicators with determinate and indeterminate modes, color variants and an optional value label.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/progress/
+
+```tsx
+import { Progress, CircularProgress } from '@pikoloo/darwin-ui';
+
+<Progress value={65} showValue />
+<Progress variant="success" value={100} />
+<Progress indeterminate variant="gradient" />
+
+<CircularProgress value={75} showValue />
+<CircularProgress indeterminate />
+```
+
+### Skeleton
+
+React loading placeholder with a pulse animation. Set its size and shape with class names and switch on frosted glass if needed.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/skeleton/
+
+```tsx
+import { Skeleton } from '@pikoloo/darwin-ui';
+
+<Skeleton className="h-4 w-full" />
+<Skeleton className="h-12 w-12 rounded-full" />
 ```
 
 ### Dialog
 
-Modal dialog with focus trap, portal rendering, and backdrop click dismiss
+Composable React dialog with trigger, header, title, description, body, footer and close parts, five sizes and focus locked inside while open.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/dialog](https://darwin-ui.mandalsuraj.com/docs/components/dialog)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/dialog/
 
-**Props**:
-- `open?: boolean`
-- `onClose?: () => void`
-- `title?: string`
-- `children`
-
-**Example**:
 ```tsx
-<Dialog open={isOpen} onClose={() => setIsOpen(false)} title="Confirm">
-  <p>Are you sure?</p>
-  <Button onClick={handleConfirm}>Yes</Button>
+import { Button, Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@pikoloo/darwin-ui';
+
+<Dialog open={open} onOpenChange={setOpen}>
+  <DialogTrigger asChild>
+    <Button>Open Dialog</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogClose />
+    <DialogHeader>
+      <DialogTitle>Dialog Title</DialogTitle>
+      <DialogDescription>Description here</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <Button onClick={() => setOpen(false)}>Confirm</Button>
+    </DialogFooter>
+  </DialogContent>
 </Dialog>
-```
-
-### DropdownMenu
-
-Full-featured dropdown menu with keyboard navigation, submenus, and separators
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/dropdown-menu](https://darwin-ui.mandalsuraj.com/docs/components/dropdown-menu)
-
-**Props**:
-- `trigger: ReactNode`
-- `items: MenuItem[]`
-- `align?: "start" | "end"`
-
-**Example**:
-```tsx
-<DropdownMenu
-  trigger={<Button>Actions</Button>}
-  items={[
-    { label: 'Edit', onClick: handleEdit },
-    { label: 'Delete', onClick: handleDelete, variant: 'danger' }
-  ]}
-/>
 ```
 
 ### Modal
 
-Modal dialog with glass-morphism backdrop and smooth animations
+React modal with a title, controlled open state, four sizes, focus locked inside while open and an optional frosted glass style.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/modal](https://darwin-ui.mandalsuraj.com/docs/components/modal)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/modal/
 
-**Props**:
-- `isOpen?: boolean`
-- `onClose?: () => void`
-- `size?: "sm" | "md" | "lg"`
-
-**Example**:
 ```tsx
-<Modal isOpen={showModal} onClose={() => setShowModal(false)}>
-  <Modal.Header>Modal Title</Modal.Header>
-  <Modal.Body>Content here</Modal.Body>
+import { Modal } from '@pikoloo/darwin-ui';
+
+<Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Modal Title">
+  <p>Modal content here</p>
 </Modal>
 ```
 
 ### Popover
 
-Flexible popover with portal support and multiple placement options
+React popover that opens on click, renders in a portal, can sit on any side of its trigger and shifts to stay inside the viewport.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/popover](https://darwin-ui.mandalsuraj.com/docs/components/popover)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/popover/
 
-**Props**:
-- `content: ReactNode`
-- `trigger: ReactNode`
-- `placement?: Placement`
-
-**Example**:
 ```tsx
-<Popover
-  trigger={<Button>Show Info</Button>}
-  content={<div>Popover content</div>}
-  placement="bottom"
-/>
-```
+import { Button, Popover, PopoverTrigger, PopoverContent, PopoverClose } from '@pikoloo/darwin-ui';
 
-### Toast
-
-Toast notification system with auto-dismiss and action buttons
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs#toast](https://darwin-ui.mandalsuraj.com/docs#toast)
-
-**Props**:
-- `message: string`
-- `variant?: ToastVariant`
-- `duration?: number`
-- `action?: { label, onClick }`
-
-**Example**:
-```tsx
-// Using the toast function
-toast.success('File uploaded successfully');
-toast.error('Failed to save changes');
-toast.info('Processing...', { duration: 5000 });
+<Popover>
+  <PopoverTrigger asChild>
+    <Button>Show Info</Button>
+  </PopoverTrigger>
+  <PopoverContent>
+    <h4>Popover Title</h4>
+    <p>Content goes here...</p>
+  </PopoverContent>
+</Popover>
 ```
 
 ### Tooltip
 
-Accessible tooltip with multiple positions and delay options
+React tooltip that opens on hover, with a configurable delay, four sides, three alignments and an optional frosted glass style.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/tooltip](https://darwin-ui.mandalsuraj.com/docs/components/tooltip)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/tooltip/
 
-**Props**:
-- `content: string | ReactNode`
-- `children`
-- `side?: "top" | "bottom" | "left" | "right"`
-
-**Example**:
 ```tsx
-<Tooltip content="Delete this item" side="top">
-  <Button variant="ghost" icon={<TrashIcon />} />
+import { Button, Tooltip, TooltipTrigger, TooltipContent } from '@pikoloo/darwin-ui';
+
+<Tooltip>
+  <TooltipTrigger>
+    <Button>Hover me</Button>
+  </TooltipTrigger>
+  <TooltipContent side="top">
+    Helpful tooltip text
+  </TooltipContent>
 </Tooltip>
+```
+
+### DropdownMenu
+
+React dropdown menu with items, checkbox items, labels, separators and keyboard shortcut hints, plus side and alignment options.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/dropdown-menu/
+
+```tsx
+import { Button, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from '@pikoloo/darwin-ui';
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button>Open Menu</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem onSelect={() => {}}>Profile</DropdownMenuItem>
+    <DropdownMenuItem onSelect={() => {}}>Settings</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem destructive>Log out</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
 ```
 
 ### ContextMenu
 
-Right-click context menu with keyboard support
+React right-click menu with destructive and disabled items, checkbox items, separators and shortcut hints, built from parts or an items array.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/context-menu](https://darwin-ui.mandalsuraj.com/docs/components/context-menu)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/context-menu/
 
-**Props**:
-- `items: MenuItem[]`
-- `children`
-
-**Example**:
 ```tsx
-<ContextMenu items={[
-  { label: 'Copy', shortcut: '⌘C', onClick: handleCopy },
-  { label: 'Paste', shortcut: '⌘V', onClick: handlePaste }
+import { ContextMenu } from '@pikoloo/darwin-ui';
+
+// Using the fromItems helper
+<ContextMenu.fromItems items={[
+  { label: 'Cut', onClick: handleCut },
+  { label: 'Copy', onClick: handleCopy },
+  { label: '', onClick: () => {}, separator: true },
+  { label: 'Delete', onClick: handleDelete, destructive: true },
 ]}>
   <div>Right-click me</div>
-</ContextMenu>
-```
-
----
-
-## Data Display Components
-
-### Avatar
-
-User avatar with image fallback to initials and group stacking
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/avatar](https://darwin-ui.mandalsuraj.com/docs/components/avatar)
-
-**Props**:
-- `src?: string`
-- `alt?: string`
-- `fallback?: string`
-- `size?: "sm" | "md" | "lg"`
-
-**Example**:
-```tsx
-<Avatar src="/user.jpg" fallback="JD" size="md" />
-<Avatar.Group>
-  <Avatar src="/user1.jpg" />
-  <Avatar src="/user2.jpg" />
-</Avatar.Group>
-```
-
-### Charts
-
-SVG-based charts: Line, Bar, Area, Pie, Donut, and Stacked Bar with animations
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/charts](https://darwin-ui.mandalsuraj.com/docs/components/charts)
-
-**Props**:
-- `data: ChartData[]`
-- `width?: number`
-- `height?: number`
-- `colors?: string[]`
-
-**Example**:
-```tsx
-<LineChart
-  data={[
-    { label: 'Jan', value: 100 },
-    { label: 'Feb', value: 150 },
-    { label: 'Mar', value: 120 }
-  ]}
-/>
-<PieChart data={pieData} donut />
-```
-
-### Image
-
-Image component with lazy loading and click-to-enlarge lightbox
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/image](https://darwin-ui.mandalsuraj.com/docs/components/image)
-
-**Props**:
-- `src: string`
-- `alt: string`
-- `enlargeable?: boolean`
-- `aspectRatio?: string`
-
-**Example**:
-```tsx
-<Image
-  src="/photo.jpg"
-  alt="Description"
-  enlargeable
-  aspectRatio="16/9"
-/>
-```
-
-### Progress
-
-Linear and circular progress indicators with animated fill
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/progress](https://darwin-ui.mandalsuraj.com/docs/components/progress)
-
-**Props**:
-- `value: number`
-- `max?: number`
-- `variant?: "linear" | "circular"`
-- `showLabel?: boolean`
-
-**Example**:
-```tsx
-<Progress value={75} max={100} showLabel />
-<Progress value={50} variant="circular" />
-```
-
-### Skeleton
-
-Loading placeholder with shimmer animation effect
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/skeleton](https://darwin-ui.mandalsuraj.com/docs/components/skeleton)
-
-**Props**:
-- `width?: string | number`
-- `height?: string | number`
-- `variant?: "text" | "circular" | "rectangular"`
-
-**Example**:
-```tsx
-<Skeleton width={200} height={20} />
-<Skeleton variant="circular" width={40} height={40} />
-<Skeleton variant="rectangular" height={100} />
+</ContextMenu.fromItems>
 ```
 
 ### Table
 
-Data table with sorting, selection, and loading states
+React table parts for headers, rows and cells, with helpers for empty and loading rows and an optional frosted glass header.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/table](https://darwin-ui.mandalsuraj.com/docs/components/table)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/table/
 
-**Props**:
-- `columns: Column[]`
-- `data: T[]`
-- `sortable?: boolean`
-- `selectable?: boolean`
-- `loading?: boolean`
-
-**Example**:
 ```tsx
-<Table
-  columns={[
-    { key: 'name', header: 'Name', sortable: true },
-    { key: 'email', header: 'Email' }
-  ]}
-  data={users}
-  sortable
+import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '@pikoloo/darwin-ui';
+
+<Table>
+  <TableHead>
+    <TableRow>
+      <TableHeaderCell>Name</TableHeaderCell>
+      <TableHeaderCell>Status</TableHeaderCell>
+    </TableRow>
+  </TableHead>
+  <TableBody>
+    <TableRow>
+      <TableCell>John Doe</TableCell>
+      <TableCell>Active</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+### Card
+
+Composable React card with header, title, description, action, content and footer parts and an optional frosted glass style.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/card/
+
+```tsx
+import { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@pikoloo/darwin-ui';
+
+<Card>
+  <CardHeader>
+    <CardTitle>Card Title</CardTitle>
+    <CardDescription>Description</CardDescription>
+  </CardHeader>
+  <CardContent>Content here</CardContent>
+  <CardFooter>
+    <Button>Action</Button>
+  </CardFooter>
+</Card>
+```
+
+### Avatar
+
+React avatar with five sizes, a text fallback when there is no image, and a group that stacks avatars up to a set maximum.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/avatar/
+
+```tsx
+import { Avatar, AvatarGroup } from '@pikoloo/darwin-ui';
+
+<Avatar src="/user.jpg" alt="User" size="md" />
+<Avatar fallback="John Doe" />
+
+<AvatarGroup max={3}>
+  <Avatar src="/user1.jpg" />
+  <Avatar src="/user2.jpg" />
+  <Avatar src="/user3.jpg" />
+</AvatarGroup>
+```
+
+### Image
+
+React image component with six corner radius options and an optional click-to-enlarge lightbox.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/image/
+
+```tsx
+import { Image } from '@pikoloo/darwin-ui';
+
+<Image
+  src="/photo.jpg"
+  alt="Photo"
+  rounded="lg"
+  clickToEnlarge
 />
 ```
 
----
+### Charts
 
-## Utility Components
+React area, bar, line, pie, donut and stacked bar charts built on Recharts, with optional grid and legend.
 
-### CloseButton
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/charts/
 
-Red close button matching macOS traffic light style
-
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/close-button](https://darwin-ui.mandalsuraj.com/docs/components/close-button)
-
-**Props**:
-- `onClick?: () => void`
-- `size?: "sm" | "md"`
-
-**Example**:
 ```tsx
-<CloseButton onClick={() => handleClose()} />
+import { BarChart, LineChart, AreaChart, PieChart } from '@pikoloo/darwin-ui';
+
+<BarChart
+  data={data}
+  xKey="name"
+  bars={[{ dataKey: 'value', name: 'Sales' }]}
+/>
+
+<LineChart
+  data={data}
+  xKey="name"
+  lines={[{ dataKey: 'value', name: 'Revenue' }]}
+/>
 ```
 
-### MdEditor
+### Tabs
 
-Markdown editor with live preview and toolbar
+Controlled React tabs with list, trigger and content parts, optional icons, disabled tabs and a frosted glass tab list.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/md-editor](https://darwin-ui.mandalsuraj.com/docs/components/md-editor)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/tabs/
 
-**Props**:
-- `value?: string`
-- `onChange?: (value) => void`
-- `preview?: boolean`
-
-**Example**:
 ```tsx
-<MdEditor
-  value={markdown}
-  onChange={setMarkdown}
-  preview
-/>
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@pikoloo/darwin-ui';
+
+<Tabs value={activeTab} onValueChange={setActiveTab}>
+  <TabsList>
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="settings">Settings</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">
+    Overview content...
+  </TabsContent>
+  <TabsContent value="settings">
+    Settings content...
+  </TabsContent>
+</Tabs>
+```
+
+### Accordion
+
+React accordion for collapsible sections, with single or multiple open items, default open items and an optional frosted glass style.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/accordion/
+
+```tsx
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@pikoloo/darwin-ui';
+
+<Accordion type="single" defaultValue="item-1">
+  <AccordionItem value="item-1">
+    <AccordionTrigger>Section Title</AccordionTrigger>
+    <AccordionContent>
+      Content goes here...
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+### Sidebar
+
+React navigation sidebar with icons, an active item, a logout action and a collapsible mode that can be controlled or uncontrolled.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/sidebar/
+
+```tsx
+import { Sidebar } from '@pikoloo/darwin-ui';
+import { Home, Folder, Settings } from 'lucide-react';
+
+const items = [
+  { label: 'Dashboard', onClick: () => navigate('/dashboard') },
+  { label: 'Projects', onClick: () => navigate('/projects') },
+  { label: 'Settings', onClick: () => navigate('/settings') },
+];
+
+<Sidebar items={items} activeItem="Dashboard" onLogout={() => logout()} />
+```
+
+### Window
+
+macOS-style React window frame with a title bar, a red close control, an entrance animation and an optional frosted glass style.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/window/
+
+```tsx
+import { Window } from '@pikoloo/darwin-ui';
+
+<Window title="My Window">
+  <div className="p-4">Window content</div>
+</Window>
 ```
 
 ### Reveal
 
-Scroll-triggered reveal animations with multiple effects
+React wrapper that animates content as it scrolls into view with clip, fade, slide, scale or blur effects, a direction and a delay.
 
-**Documentation**: [https://darwin-ui.mandalsuraj.com/docs/components/reveal](https://darwin-ui.mandalsuraj.com/docs/components/reveal)
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/reveal/
 
-**Props**:
-- `children`
-- `animation?: "fade" | "slide" | "scale"`
-- `delay?: number`
-- `once?: boolean`
-
-**Example**:
 ```tsx
-<Reveal animation="slide" delay={0.2}>
-  <Card>Content that animates in on scroll</Card>
+import { Reveal } from '@pikoloo/darwin-ui';
+
+<Reveal type="slide" direction="up">
+  <div>Slides up on scroll</div>
+</Reveal>
+
+<Reveal type="fade" delay={0.2}>
+  <div>Fades in with delay</div>
+</Reveal>
+
+<Reveal type="scale">
+  <div>Scales up</div>
 </Reveal>
 ```
 
----
+### Backgrounds
 
-## Animation System
+Animated background recipes for React built with Framer Motion and Tailwind CSS, including the gradient orbs used on the Darwin UI home page.
 
-Darwin UI uses Framer Motion with a configurable animation system.
-
-### Duration Presets
-
-| Key | Duration | Use Case |
-|-----|----------|----------|
-| instant | 0s | No animation |
-| fast | 0.1s | Quick interactions |
-| normal | 0.15s | Standard transitions |
-| slow | 0.2s | Deliberate animations |
-| reveal | 0.4s | Page reveals |
-
-### Spring Presets
-
-| Preset | Description |
-|--------|-------------|
-| snappy | Quick, responsive feel |
-| smooth | Natural, fluid motion |
-| gentle | Soft, subtle movement |
-
-### Configuration
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/backgrounds/
 
 ```tsx
-import { configureAnimations } from '@pikoloo/darwin-ui';
+import { motion } from 'framer-motion';
 
-// Disable all animations (e.g., for testing)
-configureAnimations({ enabled: false });
+// Hero Default - Three animated gradient orbs
+<div className="relative overflow-hidden">
+  {/* Indigo orb - top right */}
+  <motion.div
+    className="absolute w-200 h-200 rounded-full"
+    style={{
+      background: 'radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%)',
+      top: '-20%',
+      right: '-10%',
+    }}
+    animate={{
+      scale: [1, 1.2, 1],
+      x: [0, 30, 0],
+      y: [0, -20, 0],
+    }}
+    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+  />
 
-// Customize durations
-configureAnimations({
-  durations: { fast: 0.05, normal: 0.1, slow: 0.15 }
-});
+  {/* Pink orb - bottom left */}
+  <motion.div
+    className="absolute w-150 h-150 rounded-full"
+    style={{
+      background: 'radial-gradient(circle, rgba(236, 72, 153, 0.12) 0%, transparent 70%)',
+      bottom: '-10%',
+      left: '-5%',
+    }}
+    animate={{
+      scale: [1, 1.15, 1],
+      x: [0, -20, 0],
+      y: [0, 30, 0],
+    }}
+    transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+  />
 
-// Disable specific animation types
-configureAnimations({
-  disable: { hover: true, scale: true }
-});
-```
+  {/* Cyan orb - center */}
+  <motion.div
+    className="absolute w-100 h-100 rounded-full"
+    style={{
+      background: 'radial-gradient(circle, rgba(34, 211, 238, 0.08) 0%, transparent 70%)',
+      top: '40%',
+      left: '30%',
+    }}
+    animate={{ scale: [1, 1.3, 1] }}
+    transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+  />
 
-The library automatically respects the `prefers-reduced-motion` system preference.
+  {/* Noise texture overlay */}
+  <div
+    className="absolute inset-0 opacity-[0.03] pointer-events-none"
+    style={{
+      backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+    }}
+  />
 
----
+  {/* Grid overlay */}
+  <div className="absolute inset-0 opacity-[0.03]">
+    <div className="absolute inset-0" style={{
+      backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+      backgroundSize: '100px 100px',
+    }} />
+  </div>
 
-## Theming
-
-Darwin UI uses CSS custom properties (HSL format) for theming.
-
-### Color Variables
-
-```css
-:root {
-  --background: 0 0% 100%;
-  --foreground: 0 0% 3.9%;
-  --card: 0 0% 100%;
-  --primary: 0 0% 9%;
-  --secondary: 0 0% 96.1%;
-  --muted: 0 0% 96.1%;
-  --accent: 0 0% 96.1%;
-  --border: 0 0% 89.8%;
-}
-
-.dark {
-  --background: 0 0% 3.9%;
-  --foreground: 0 0% 98%;
-  /* ... dark theme values */
-}
-```
-
-### Usage in Components
-
-```tsx
-<div className="bg-[hsl(var(--background))] text-[hsl(var(--foreground))]">
-  Themed content
+  {/* Your content goes here */}
+  <div className="relative z-10">
+    {children}
+  </div>
 </div>
 ```
 
----
+### Hover Effects
 
-## Hooks
+Copyable card hover effects for React with Framer Motion and Tailwind CSS: gradient reveal, lift, scale and glow.
 
-### useMediaQuery
-
-`useMediaQuery(query: string): boolean`
-
-Responsive design hook that returns true when media query matches
-
-### useIsMobile
-
-`useIsMobile(): boolean`
-
-Returns true when viewport is below 768px (mobile breakpoint)
-
-### useEscapeKey
-
-`useEscapeKey(callback: () => void): void`
-
-Calls callback when Escape key is pressed, useful for modal dismissal
-
-### useContactForm
-
-`useContactForm(config): FormState`
-
-Form handling hook with built-in validation for contact forms
-
----
-
-## Utility Functions
-
-### cn
-
-`cn(...classes): string`
-
-Tailwind class merging utility using clsx and tailwind-merge
-
-### prefersReducedMotion
-
-`prefersReducedMotion(): boolean`
-
-Check if user prefers reduced motion
-
-### getDuration
-
-`getDuration(key): number`
-
-Get animation duration respecting reduced motion preference
-
-### getSpring
-
-`getSpring(preset): SpringConfig`
-
-Get spring animation config (snappy, smooth, gentle)
-
-### configureAnimations
-
-`configureAnimations(config): void`
-
-Configure global animation settings (disable, customize durations)
-
----
-
-## Common Patterns
-
-### Form with Validation
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/hover-effects/
 
 ```tsx
-import { Input, Button, Alert } from '@pikoloo/darwin-ui';
+import { motion } from 'framer-motion';
 
-function LoginForm() {
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState("");
+// Gradient Reveal - gradient fades in on hover
+<motion.div
+  className="relative bg-muted/20 border border-border/60 rounded-2xl p-8 overflow-hidden"
+  whileHover="hover"
+>
+  <motion.div
+    className="absolute inset-0 bg-linear-to-br from-violet-500/20 to-indigo-500/5 rounded-2xl"
+    initial={{ opacity: 0 }}
+    variants={{ hover: { opacity: 1 } }}
+    transition={{ duration: 0.3 }}
+  />
+  <div className="relative z-10">Card content</div>
+</motion.div>
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!email.includes("@")) {
-      setError("Invalid email address");
-      return;
-    }
-    // Submit logic
-  };
+// Lift Effect - card lifts on hover
+<motion.div
+  className="bg-card border border-border rounded-lg p-4"
+  whileHover={{ y: -4, scale: 1.02 }}
+  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+>
+  Card content
+</motion.div>
+
+// Scale Effect
+<motion.div
+  className="bg-card border border-border rounded-lg p-4"
+  whileHover={{ scale: 1.05 }}
+  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+>
+  Card content
+</motion.div>
+
+// Glow Effect
+<div className="relative group">
+  <div className="absolute -inset-1 bg-linear-to-r from-blue-500 to-purple-500 rounded-lg blur opacity-0 group-hover:opacity-25 transition duration-300" />
+  <div className="relative bg-card border border-border rounded-lg p-4">
+    Card content
+  </div>
+</div>
+```
+
+### ContactForm
+
+Compact React contact form with name and email fields and submitting, success and error states. Its submit handler is a stub that sends nothing.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/contact-form/
+
+```tsx
+import { CompactContactForm } from '@pikoloo/darwin-ui';
+
+<CompactContactForm
+  title="Quick Connect Form"
+  className="max-w-lg"
+/>
+```
+
+### MdEditor
+
+React Markdown editor built on @uiw/react-md-editor, with GitHub Flavored Markdown preview and an image insert command.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/md-editor/
+
+```tsx
+import { MdEditor } from '@pikoloo/darwin-ui';
+
+const [content, setContent] = useState('');
+
+<MdEditor
+  value={content}
+  onChange={setContent}
+  placeholder="Write your content in Markdown..."
+/>
+```
+
+### CloseButton
+
+Round red close control in the style of the macOS window button. It renders as a button or, when given an href, as a link.
+
+Docs: https://darwin-ui.mandalsuraj.com/docs/components/close-button/
+
+```tsx
+import { CloseButton } from '@pikoloo/darwin-ui';
+
+<CloseButton onClick={handleClose} />
+```
+
+## Alerts and toasts
+
+`useAlert` needs `AlertProvider` inside `OverlayProvider`, and `useToast` needs `ToastProvider`. `Alert` renders an inline message and needs no provider.
+
+```tsx
+import { Alert, AlertProvider, Button, OverlayProvider, ToastProvider, useAlert, useToast } from '@pikoloo/darwin-ui';
+
+function Actions() {
+  const { showAlert } = useAlert();
+  const { showToast } = useToast();
 
   return (
-    <form onSubmit={handleSubmit}>
-      <Input
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        error={error}
-        placeholder="Email"
-      />
-      <Button type="submit">Sign In</Button>
-    </form>
+    <>
+      <Alert variant="info" title="Heads up" description="Changes are saved automatically." />
+      <Button onClick={() => showToast('Saved', { type: 'success' })}>Save</Button>
+      <Button onClick={() => showAlert({ title: 'Error', message: 'Could not save.', type: 'error' })}>
+        Show alert
+      </Button>
+    </>
+  );
+}
+
+export function App() {
+  return (
+    <OverlayProvider>
+      <AlertProvider>
+        <ToastProvider>
+          <Actions />
+        </ToastProvider>
+      </AlertProvider>
+    </OverlayProvider>
   );
 }
 ```
 
-### Modal with Confirmation
+## Animation settings
 
 ```tsx
-import { Modal, Button } from '@pikoloo/darwin-ui';
+import { ANIMATION_CONFIG, configureAnimations } from '@pikoloo/darwin-ui';
 
-function ConfirmDialog({ isOpen, onClose, onConfirm }) {
-  return (
-    <Modal isOpen={isOpen} onClose={onClose}>
-      <Modal.Header>Confirm Action</Modal.Header>
-      <Modal.Body>
-        <p>Are you sure you want to proceed?</p>
-      </Modal.Body>
-      <Modal.Footer>
-        <Button variant="ghost" onClick={onClose}>Cancel</Button>
-        <Button variant="danger" onClick={onConfirm}>Delete</Button>
-      </Modal.Footer>
-    </Modal>
-  );
-}
+// Turn all configurable animations off
+configureAnimations({ enabled: false });
+
+// Change some durations, in seconds
+configureAnimations({
+  durations: { ...ANIMATION_CONFIG.durations, fast: 0.05, normal: 0.1 },
+});
 ```
 
----
+## Hooks and utilities
 
-*Generated automatically. For the most up-to-date documentation, visit the links above.*
+- `useMediaQuery(query)`: returns true while the media query matches
+- `useIsMobile()`: returns true at viewport widths up to 768px
+- `useEscapeKey(callback, enabled?)`: calls the callback when Escape is pressed
+- `useContactForm({ initialValues })`: form state for the contact form; its submit handler is a stub that sends nothing
+- `cn(...classes)`: merges class names with clsx and tailwind-merge
+- `configureAnimations(config)`: turns animations off or changes durations, springs and disabled types for the whole app
+
+## Links
+
+- [GitHub](https://github.com/surajmandalcell/darwin-ui): source code and issues
+- [npm](https://www.npmjs.com/package/@pikoloo/darwin-ui): published package
+- [Changelog](https://darwin-ui.mandalsuraj.com/changelog/): release notes
+- [Desktop demo](https://darwin-ui.mandalsuraj.com/desktop/): the components in a macOS-style desktop
