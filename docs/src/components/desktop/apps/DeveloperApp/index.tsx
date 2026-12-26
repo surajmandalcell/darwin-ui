@@ -11,7 +11,7 @@ import { DocsNavigation } from './navigation';
 import { PageContent } from './pages';
 import { generatePageContext } from './utils';
 
-export function DeveloperApp({ windowState: _windowState, initialSection, initialPage }: DeveloperAppProps) {
+export function DeveloperApp({ initialSection, initialPage }: DeveloperAppProps) {
   // Validate and use initial section/page from URL if provided
   const getValidSection = () => {
     if (initialSection && initialSection in docSections) {

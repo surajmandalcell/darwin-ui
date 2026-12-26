@@ -8,7 +8,6 @@ import { test, expect, type Page } from "@playwright/test";
 import { PNG } from "pngjs";
 
 const WCAG_AA_RATIO = 4.5; // Normal text
-const WCAG_AA_LARGE_RATIO = 3.0; // Large text (18px+ or 14px+ bold)
 
 // Components to test (all from docs navigation)
 const COMPONENTS = [

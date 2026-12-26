@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { WindowState } from '../../../contexts/desktop-context';
 import {
@@ -297,16 +297,11 @@ function generateChangelogMarkdown(): string {
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function ChangelogApp({ windowState: _windowState }: ChangelogAppProps) {
   const [expandedVersions, setExpandedVersions] = useState<Set<string>>(new Set([changelog[0]?.version]));
-  const [viewMode, setViewMode] = useState<'collapsible' | 'flat'>('collapsible');
+  const [viewMode, setViewMode] = useState<'collapsible' | 'flat'>(() => {
+    if (typeof window === 'undefined') return 'collapsible';
+    return localStorage.getItem(CHANGELOG_VIEW_KEY) === 'flat' ? 'flat' : 'collapsible';
+  });
   const [copied, setCopied] = useState(false);
-
-  // Load view mode preference from localStorage
-  useEffect(() => {
-    const saved = localStorage.getItem(CHANGELOG_VIEW_KEY);
-    if (saved === 'flat' || saved === 'collapsible') {
-      setViewMode(saved);
-    }
-  }, []);
 
   const copyForAI = async () => {
     const markdown = generateChangelogMarkdown();

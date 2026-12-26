@@ -28,7 +28,7 @@ import {
 // Import from local files
 import { pageTransitionVariants, containerVariants, itemVariants, featureCardVariants, iconVariants } from './animations';
 import { CodeBlock } from '../../../CodeBlock';
-import { componentPreviews, componentExamplePreviews } from './previews';
+import { ComponentPreview, ExamplePreview } from './previews';
 import { componentCodeExamples } from './code-examples';
 
 // Component preview wrapper with animations
@@ -1313,7 +1313,6 @@ export function ComponentPage({ name }: { name: string }) {
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join('');
 
-  const PreviewComponent = componentPreviews[name];
   const codeExample = componentCodeExamples[name];
 
   return (
@@ -1374,11 +1373,7 @@ export function ComponentPage({ name }: { name: string }) {
         <div className="flex items-center justify-center min-h-25 p-4 w-full">
           <div className="w-full">
             <AnimatedPreviewWrapper componentKey={name}>
-              {PreviewComponent ? (
-                <PreviewComponent key={name} />
-              ) : (
-                <p className="text-muted-foreground text-sm text-center">No preview available</p>
-              )}
+              <ComponentPreview name={name} />
             </AnimatedPreviewWrapper>
           </div>
         </div>
@@ -1452,7 +1447,6 @@ export function ComponentPage({ name }: { name: string }) {
 // Example card component with Preview/Code tabs
 function ExampleCard({ example, index }: { example: { name: string; description?: string; code: string; previewKey?: string }; index: number }) {
   const [activeTab, setActiveTab] = useState<'preview' | 'code'>('preview');
-  const ExamplePreview = example.previewKey ? componentExamplePreviews[example.previewKey] : null;
 
   return (
     <motion.div
@@ -1506,13 +1500,7 @@ function ExampleCard({ example, index }: { example: { name: string; description?
             transition={{ duration: 0.15 }}
             className="p-6 bg-muted/20"
           >
-            {ExamplePreview ? (
-              <ExamplePreview />
-            ) : (
-              <div className="flex items-center justify-center min-h-20 text-muted-foreground text-sm">
-                Preview available in live docs
-              </div>
-            )}
+            <ExamplePreview previewKey={example.previewKey} />
           </motion.div>
         ) : (
           <motion.div

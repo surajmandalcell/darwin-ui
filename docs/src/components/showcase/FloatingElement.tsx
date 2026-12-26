@@ -106,7 +106,7 @@ export function FloatingElement({
     }
 
     return config;
-  }, [pattern, depthMultiplier, patternConfig]);
+  }, [depthMultiplier, patternConfig]);
 
   // Duration inversely affected by depth (faster for foreground)
   const adjustedDuration = duration / depthMultiplier;

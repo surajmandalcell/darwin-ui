@@ -1,33 +1,18 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
-
-interface AnimationSpeedContextType {
-  speed: number; // 0.5 = slow, 1 = normal, 2 = fast
-  setSpeed: (speed: number) => void;
-  getDuration: (baseDuration: number) => number;
-}
-
-const AnimationSpeedContext = createContext<AnimationSpeedContextType | null>(null);
+import { useState, type ReactNode } from 'react';
+import { AnimationSpeedContext, DEFAULT_SPEED } from './use_animation_speed';
 
 const STORAGE_KEY = 'darwin-animation-speed';
-const DEFAULT_SPEED = 1;
+
+function readSpeed() {
+  if (typeof window === 'undefined') return DEFAULT_SPEED;
+  const saved = parseFloat(localStorage.getItem(STORAGE_KEY) ?? '');
+  return saved >= 0.25 && saved <= 3 ? saved : DEFAULT_SPEED;
+}
 
 export function AnimationSpeedProvider({ children }: { children: ReactNode }) {
-  const [speed, setSpeedState] = useState(DEFAULT_SPEED);
-  const [mounted, setMounted] = useState(false);
-
-  // Load from localStorage on mount
-  useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      const parsed = parseFloat(stored);
-      if (!isNaN(parsed) && parsed >= 0.25 && parsed <= 3) {
-        setSpeedState(parsed);
-      }
-    }
-    setMounted(true);
-  }, []);
+  const [speed, setSpeedState] = useState(readSpeed);
 
   // Save to localStorage when speed changes
   const setSpeed = (newSpeed: number) => {
@@ -44,27 +29,9 @@ export function AnimationSpeedProvider({ children }: { children: ReactNode }) {
     return baseDuration / speed;
   };
 
-  // Don't render until mounted to avoid hydration mismatch
-  if (!mounted) {
-    return <>{children}</>;
-  }
-
   return (
     <AnimationSpeedContext.Provider value={{ speed, setSpeed, getDuration }}>
       {children}
     </AnimationSpeedContext.Provider>
   );
-}
-
-export function useAnimationSpeed() {
-  const context = useContext(AnimationSpeedContext);
-  if (!context) {
-    // Return defaults if used outside provider
-    return {
-      speed: DEFAULT_SPEED,
-      setSpeed: () => {},
-      getDuration: (d: number) => d,
-    };
-  }
-  return context;
 }
