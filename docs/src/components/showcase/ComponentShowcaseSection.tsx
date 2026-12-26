@@ -995,7 +995,7 @@ export function ComponentShowcaseSection() {
         transition={{ duration: 0.6 }}
       >
         <h2 className="text-4xl sm:text-5xl font-bold mb-4 font-heading">Beautiful Components</h2>
-        <p className="text-lg text-muted-foreground">35 production-ready components with smooth animations and accessibility built-in.</p>
+        <p className="text-lg text-muted-foreground">{COMPONENTS.length} production-ready components with smooth animations and accessibility built-in.</p>
       </motion.div>
 
       {/* Category Filter Tabs */}

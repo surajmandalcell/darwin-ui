@@ -18,12 +18,12 @@ vi.mock('../DashboardShowcase', () => ({
 describe('DashboardDemoSection', () => {
   it('renders the section title', () => {
     render(<DashboardDemoSection />);
-    expect(screen.getByText('Build Real Interfaces')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Build Production Interfaces' })).toBeInTheDocument();
   });
 
   it('renders the section description', () => {
     render(<DashboardDemoSection />);
-    expect(screen.getByText(/See how Darwin UI components work together/)).toBeInTheDocument();
+    expect(screen.getByText('See how Darwin UI components come together in a complete dashboard application.')).toBeInTheDocument();
   });
 
   it('renders the DashboardShowcase component', () => {

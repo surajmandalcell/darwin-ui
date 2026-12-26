@@ -1,5 +1,20 @@
 import React from 'react';
 
+export const Textarea = ({ placeholder, rows }: React.ComponentProps<'textarea'>) => (
+  <textarea placeholder={placeholder} rows={rows} />
+);
+
+export const Image = ({ src, alt }: React.ComponentProps<'img'>) => (
+  <img src={src} alt={alt} />
+);
+
+export const CloseButton = () => <button type="button" aria-label="Close" />;
+
+export const Accordion = ({ children }: React.PropsWithChildren) => <div>{children}</div>;
+export const AccordionItem = ({ children }: React.PropsWithChildren) => <div>{children}</div>;
+export const AccordionTrigger = ({ children }: React.PropsWithChildren) => <button type="button">{children}</button>;
+export const AccordionContent = ({ children }: React.PropsWithChildren) => <div>{children}</div>;
+
 export const Button = ({ children, variant }: { children: React.ReactNode; variant?: string }) => (
   <button data-variant={variant}>{children}</button>
 );
