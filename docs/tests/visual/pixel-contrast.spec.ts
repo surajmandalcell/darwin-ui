@@ -27,68 +27,6 @@ function getContrastRatio(
 	return (lighter + 0.05) / (darker + 0.05);
 }
 
-/**
- * Sample colors from a specific element by taking a screenshot
- * and analyzing pixels in the bounding box
- */
-async function getElementColors(
-	page: any,
-	selector: string,
-): Promise<{ textColor: { r: number; g: number; b: number } | null; bgColor: { r: number; g: number; b: number } }> {
-	const element = page.locator(selector).first();
-	const box = await element.boundingBox();
-	if (!box) throw new Error(`Element not found: ${selector}`);
-
-	// Take screenshot of just this element
-	const screenshotBuffer = await element.screenshot();
-
-	// Parse the PNG
-	const png = PNG.sync.read(screenshotBuffer);
-	const { width, height, data } = png;
-
-	// Collect all unique colors and their frequency
-	const colorCounts = new Map<string, { r: number; g: number; b: number; count: number }>();
-
-	for (let y = 0; y < height; y++) {
-		for (let x = 0; x < width; x++) {
-			const idx = (width * y + x) * 4;
-			const r = data[idx];
-			const g = data[idx + 1];
-			const b = data[idx + 2];
-			const key = `${r},${g},${b}`;
-
-			if (colorCounts.has(key)) {
-				colorCounts.get(key)!.count++;
-			} else {
-				colorCounts.set(key, { r, g, b, count: 1 });
-			}
-		}
-	}
-
-	// Sort by frequency
-	const sortedColors = [...colorCounts.values()].sort((a, b) => b.count - a.count);
-
-	// Background is usually the most common color
-	const bgColor = sortedColors[0];
-
-	// Text color is usually the second most common, or a dark/light color different from bg
-	let textColor: { r: number; g: number; b: number } | null = null;
-	for (const color of sortedColors.slice(1)) {
-		// Skip colors too similar to background
-		const bgLum = getLuminance(bgColor.r, bgColor.g, bgColor.b);
-		const colorLum = getLuminance(color.r, color.g, color.b);
-		const contrast = getContrastRatio(bgLum, colorLum);
-
-		if (contrast > 1.5) {
-			// Found a significantly different color
-			textColor = color;
-			break;
-		}
-	}
-
-	return { bgColor, textColor };
-}
-
 test.describe("Pixel-Based Contrast Validation", () => {
 	test.beforeEach(async ({ page }) => {
 		// Clear any stored theme

@@ -1775,7 +1775,14 @@ function HoverEffectsPreview() {
 }
 
 // Component previews map
-export const componentPreviews: Record<string, React.ComponentType> = {
+export function ComponentPreview({ name }: { name: string }) {
+  const Preview = componentPreviews[name];
+  return Preview ? <Preview key={name} /> : (
+    <p className="text-muted-foreground text-sm text-center">No preview available</p>
+  );
+}
+
+const componentPreviews: Record<string, React.ComponentType> = {
   'accordion': AccordionPreview,
   'avatar': AvatarPreview,
   'badge': BadgePreview,
@@ -2316,7 +2323,16 @@ function TopbarGlassExample() {
 }
 
 // Component example previews map
-export const componentExamplePreviews: Record<string, React.ComponentType> = {
+export function ExamplePreview({ previewKey }: { previewKey?: string }) {
+  const Preview = previewKey ? componentExamplePreviews[previewKey] : null;
+  return Preview ? <Preview /> : (
+    <div className="flex items-center justify-center min-h-20 text-muted-foreground text-sm">
+      Preview available in live docs
+    </div>
+  );
+}
+
+const componentExamplePreviews: Record<string, React.ComponentType> = {
   // Button
   'button-with-icon': ButtonWithIconExample,
   'button-icon-only': ButtonIconOnlyExample,

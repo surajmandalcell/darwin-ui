@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test } from "@playwright/test";
 
 test("debug accordion visibility in light mode", async ({ page }) => {
 	// Go to accordion page

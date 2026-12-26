@@ -5,7 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Monitor, BookOpen, History, Gauge, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { DarwinLogo } from './icons/DarwinLogo';
-import { useAnimationSpeed } from '../contexts/animation-speed-context';
+import { useAnimationSpeed } from '../contexts/use_animation_speed';
 import { useTheme } from '../contexts/theme-context';
 
 const navItems = [
@@ -41,7 +41,7 @@ export function UnifiedNavbar() {
   const [isHovered, setIsHovered] = useState(false);
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  if (isDesktop) return null;
+  const { speed, setSpeed } = useAnimationSpeed();
 
   const handleMouseEnter = () => {
     if (hoverTimeoutRef.current) {
@@ -64,6 +64,8 @@ export function UnifiedNavbar() {
       }
     };
   }, []);
+
+  if (isDesktop) return null;
 
   // Homepage: same layout, fixed position, no bg/border, hover reveal
   if (isHomepage) {
@@ -137,8 +139,6 @@ export function UnifiedNavbar() {
   }
 
   // Docs/Changelog: same layout with bg/border
-  const { speed, setSpeed } = useAnimationSpeed();
-
   return (
     <nav className="shrink-0 h-10 bg-card border-b border-border flex items-center px-4 gap-6">
       <Link

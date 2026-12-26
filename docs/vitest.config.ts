@@ -5,6 +5,7 @@ import path from 'path';
 export default defineConfig({
   plugins: [react()],
   test: {
+    dir: './src',
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],

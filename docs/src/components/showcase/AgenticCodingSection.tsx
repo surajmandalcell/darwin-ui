@@ -52,7 +52,7 @@ export function AgenticCodingSection() {
 	const [displayedLines, setDisplayedLines] = useState<string[]>([]);
 	const [currentLineIndex, setCurrentLineIndex] = useState(0);
 	const [currentCharIndex, setCurrentCharIndex] = useState(0);
-	const [isTyping, setIsTyping] = useState(false);
+	const isTyping = isInView && currentLineIndex < codeLines.length;
 	const [cursorVisible, setCursorVisible] = useState(true);
 
 	// Blinking cursor effect
@@ -67,7 +67,6 @@ export function AgenticCodingSection() {
 	useEffect(() => {
 		if (!isInView || currentLineIndex >= codeLines.length) return;
 
-		setIsTyping(true);
 		const currentLine = codeLines[currentLineIndex];
 
 		if (currentCharIndex < currentLine.length) {
@@ -94,9 +93,6 @@ export function AgenticCodingSection() {
 			const timeout = setTimeout(() => {
 				setCurrentLineIndex((prev) => prev + 1);
 				setCurrentCharIndex(0);
-				if (currentLineIndex + 1 >= codeLines.length) {
-					setIsTyping(false);
-				}
 			}, 200);
 			return () => clearTimeout(timeout);
 		}
