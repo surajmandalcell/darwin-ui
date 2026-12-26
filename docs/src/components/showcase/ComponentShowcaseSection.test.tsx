@@ -6,8 +6,8 @@ import { ComponentShowcaseSection } from './ComponentShowcaseSection';
 // Mock framer-motion to avoid animation issues in tests
 vi.mock('framer-motion', () => ({
   motion: {
-    div: ({ children, ...props }: React.PropsWithChildren<Record<string, unknown>>) => <div {...props}>{children}</div>,
-    span: ({ children, ...props }: React.PropsWithChildren<Record<string, unknown>>) => <span {...props}>{children}</span>,
+    div: ({ children, className }: React.ComponentProps<'div'>) => <div className={className}>{children}</div>,
+    span: ({ children, className }: React.ComponentProps<'span'>) => <span className={className}>{children}</span>,
   },
   useInView: () => true,
   AnimatePresence: ({ children }: React.PropsWithChildren) => children,

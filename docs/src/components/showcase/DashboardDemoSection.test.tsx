@@ -5,7 +5,7 @@ import { DashboardDemoSection } from './DashboardDemoSection';
 // Mock framer-motion to avoid animation issues in tests
 vi.mock('framer-motion', () => ({
   motion: {
-    div: ({ children, ...props }: React.PropsWithChildren<Record<string, unknown>>) => <div {...props}>{children}</div>,
+    div: ({ children, className }: React.ComponentProps<'div'>) => <div className={className}>{children}</div>,
   },
   useInView: () => true,
 }));
